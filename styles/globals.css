@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens — "Quiet Luxury"
+   The single source of truth for color. Tailwind (tailwind.config.ts) maps
+   these variables to utility classes, so components never hardcode hex.
+   ========================================================================== */
+:root {
+  --color-ink: #141412;
+  --color-ink-soft: #4a4a44;
+  --color-bg: #faf9f5;
+  --color-surface: #ffffff;
+  --color-border: #e6e3da;
+  --color-accent: #a8875e; /* muted bronze — decorative / UI only (3.2:1 on bg) */
+  --color-accent-strong: #7e6440; /* darker bronze for link TEXT — passes 4.5:1 */
+  --color-accent-soft: #efe8db;
+  --color-destructive: #b3261e;
+
+  /* next/font injects the real family names into these variables (see lib/fonts.ts) */
+  --font-heading: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/* Visible, consistent focus ring on every interactive element */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Shimmer placeholder for images that are still loading */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-border);
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   Motion — respect prefers-reduced-motion everywhere
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shimmer::after {
+    display: none;
+  }
+}
