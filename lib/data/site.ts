@@ -7,11 +7,11 @@ export const SITE = {
   tagline: "Photography & videography studio",
   serviceArea: "Based in Cape Town — available for travel",
   email: "hello@kaptured.studio",
-  phoneDisplay: "+27 82 000 0000",
-  phoneE164: "+27820000000",
+  phoneDisplay: "+27 71 732 8142",
+  phoneE164: "+27717328142",
   // wa.me expects the number with no +, spaces or dashes
-  whatsapp: "27820000000",
-  instagram: "https://instagram.com/kaptured.studio",
+  whatsapp: "27717328142",
+  instagram: "https://www.instagram.com/kaptured.web",
   facebook: "https://facebook.com/kaptured.studio",
 } as const;
 

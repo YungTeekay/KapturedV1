@@ -12,15 +12,18 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // <alpha-value> lets Tailwind inject opacity modifiers (text-bg/85).
+      // Requires the variables to hold RGB channels — see styles/globals.css.
       colors: {
-        ink: "var(--color-ink)",
-        "ink-soft": "var(--color-ink-soft)",
-        bg: "var(--color-bg)",
-        surface: "var(--color-surface)",
-        border: "var(--color-border)",
-        accent: "var(--color-accent)",
-        "accent-soft": "var(--color-accent-soft)",
-        destructive: "var(--color-destructive)",
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        "ink-soft": "rgb(var(--color-ink-soft) / <alpha-value>)",
+        bg: "rgb(var(--color-bg) / <alpha-value>)",
+        surface: "rgb(var(--color-surface) / <alpha-value>)",
+        border: "rgb(var(--color-border) / <alpha-value>)",
+        accent: "rgb(var(--color-accent) / <alpha-value>)",
+        "accent-strong": "rgb(var(--color-accent-strong) / <alpha-value>)",
+        "accent-soft": "rgb(var(--color-accent-soft) / <alpha-value>)",
+        destructive: "rgb(var(--color-destructive) / <alpha-value>)",
       },
       fontFamily: {
         heading: "var(--font-heading)",

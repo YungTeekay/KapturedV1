@@ -6,11 +6,11 @@ import { useRef } from "react";
 import Button from "./Button";
 
 /**
- * Full-bleed hero. Uses a placeholder image below — SWAPPABLE:
+ * Full-bleed hero backed by public/hero.jpg — SWAPPABLE:
  * to use a looping muted video instead, replace the <Image> with:
- *   <video autoPlay muted loop playsInline poster="/placeholder/hero-poster.jpg"
+ *   <video autoPlay muted loop playsInline poster="/hero.jpg"
  *          className="absolute inset-0 h-full w-full object-cover">
- *     <source src="/placeholder/hero.mp4" type="video/mp4" />
+ *     <source src="/hero.mp4" type="video/mp4" />
  *   </video>
  * A dark gradient scrim sits above it for text legibility.
  */
@@ -33,8 +33,8 @@ export default function Hero() {
       {/* Background image layer (parallax) */}
       <motion.div style={{ y }} className="absolute inset-0 -z-10 scale-110">
         <Image
-          src="https://picsum.photos/seed/kaptured-hero/2400/1600"
-          alt="A quiet, candid moment captured by Kaptured"
+          src="/hero.jpg"
+          alt="Aerial view over Camps Bay — the beachfront, palms and Atlantic seaboard from above"
           fill
           priority
           sizes="100vw"
@@ -42,10 +42,16 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Dark gradient scrim — ensures 4.5:1+ text contrast over any image */}
+      {/* Dark gradient scrims — keep text at 4.5:1+ over a bright, sunlit image.
+          Vertical lifts the lower half; horizontal darkens only the left text
+          column so the right side of the photo stays bright. */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/40 to-black/30"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/50 via-black/20 to-transparent"
       />
 
       <div className="mx-auto w-full max-w-content px-6 pb-16 pt-32 lg:px-16 lg:pb-24">
@@ -55,7 +61,7 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-bg/80">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-bg">
             Photography &amp; Videography
           </p>
           <h1 className="font-heading text-5xl font-normal leading-[1.05] text-bg sm:text-6xl 2xl:text-8xl">
